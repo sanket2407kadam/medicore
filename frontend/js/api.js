@@ -1,5 +1,8 @@
+const isLocalFrontend = window.location.protocol === 'file:' ||
+  (['localhost', '127.0.0.1'].includes(window.location.hostname) && window.location.port !== '5000');
+
 window.MediCoreAPI = {
-  baseUrl: (window.location.port === '5000' ? '' : 'http://localhost:5000') + '/api',
+  baseUrl: isLocalFrontend ? 'http://localhost:5000/api' : '/api',
   token: localStorage.getItem('medicore_token'),
   async request(path, options = {}) {
     const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
