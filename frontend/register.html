@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create account — MediCore</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/portal.css">
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <section class="auth-brand-panel">
+      <a href="index.html" class="brand"><span class="brand-symbol"><i class="fa-solid fa-plus"></i></span><span>medicore<span class="brand-period">.</span></span></a>
+      <div class="auth-quote"><p>A MORE CONNECTED APPROACH TO CARE</p><h1>Your care, <em>better connected.</em></h1></div>
+    </section>
+    <section class="auth-form-panel">
+      <a class="auth-back" href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to website</a>
+      <form class="auth-form register-form" id="registerForm">
+        <p class="eyebrow">CREATE YOUR ACCOUNT</p><h2>Join MediCore</h2>
+        <div id="authMessage" class="auth-message" hidden></div>
+        <div class="form-grid">
+          <label>Full name<input name="name" required placeholder="Your full name"></label>
+          <label>Email address<input type="email" name="email" required placeholder="you@example.com"></label>
+          <label>Password<input type="password" name="password" minlength="6" required placeholder="At least 6 characters"></label>
+          <label>I am a<select name="role" id="roleSelect"><option value="patient">Patient</option><option value="doctor">Doctor</option></select></label>
+        </div>
+        <div id="doctorFields" class="form-grid" hidden>
+          <label>Specialization<input name="specialization" placeholder="e.g. Cardiology"></label>
+          <label>Qualification<input name="qualification" placeholder="e.g. MD"></label>
+        </div>
+        <button class="button-dark auth-submit" type="submit">Create account <i class="fa-solid fa-arrow-right"></i></button>
+        <p class="auth-switch">Already have an account? <a href="login.html">Sign in</a></p>
+      </form>
+    </section>
+  </main>
+  <script src="js/api.js"></script><script src="js/auth.js"></script>
+  <script>
+    const roleSelect=document.getElementById('roleSelect');
+    roleSelect.addEventListener('change',()=>document.getElementById('doctorFields').hidden=roleSelect.value!=='doctor');
+    document.getElementById('registerForm').addEventListener('submit',async event=>{
+      event.preventDefault(); const form=new FormData(event.currentTarget); const body=Object.fromEntries(form.entries());
+      const button=event.currentTarget.querySelector('button'); button.disabled=true;
+      try { const result=await MediCoreAPI.auth.register(body); saveSession(result); redirectForRole(result.user.role); }
+      catch(error){showAuthMessage(error.message);button.disabled=false;}
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in — MediCore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/portal.css">
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <section class="auth-brand-panel">
+      <a href="index.html" class="brand"><span class="brand-symbol"><i class="fa-solid fa-plus"></i></span><span>medicore<span class="brand-period">.</span></span></a>
+      <div class="auth-quote"><p>YOUR HEALTH. YOUR JOURNEY.</p><h1>Care that <em>moves with you.</em></h1></div>
+    </section>
+    <section class="auth-form-panel">
+      <a class="auth-back" href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to website</a>
+      <form class="auth-form" id="loginForm">
+        <p class="eyebrow">WELCOME BACK</p><h2>Sign in to MediCore</h2>
+        <div id="authMessage" class="auth-message" hidden></div>
+        <label>Email address<input type="email" name="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <label>Password<input type="password" name="password" autocomplete="current-password" required placeholder="Enter your password"></label>
+        <button class="button-dark auth-submit" type="submit">Sign in <i class="fa-solid fa-arrow-right"></i></button>
+        <p class="auth-switch">New to MediCore? <a href="register.html">Create an account</a></p>
+      </form>
+    </section>
+  </main>
+  <script src="js/api.js"></script><script src="js/auth.js"></script>
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async event => {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      const button = event.currentTarget.querySelector('button');
+      button.disabled = true;
+      try {
+        const result = await MediCoreAPI.auth.login({ email: form.get('email'), password: form.get('password') });
+        saveSession(result); redirectForRole(result.user.role);
+      } catch (error) { showAuthMessage(error.message); button.disabled = false; }
+    });
+  </script>
+</body>
+</html>

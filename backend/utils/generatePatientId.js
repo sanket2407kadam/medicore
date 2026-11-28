@@ -1,0 +1,1 @@
+module.exports = () => `PAT-${Date.now().toString().slice(-8)}-${Math.floor(100 + Math.random() * 900)}`;
